@@ -4,9 +4,8 @@
 - [Vue.js Docs: Create a Vue Application](https://vuejs.org/guide/quick-start.html#creating-a-vue-application)
 - [Vitest Docs: Snapshots](https://vitest.dev/guide/snapshot.html)
 - [Vitest Docs: Updating Snapshots](https://vitest.dev/guide/snapshot.html#updating-snapshots)
-- []()
-- []()
-- []()
+- [Vitest Docs: vi.spyOn](https://vitest.dev/api/vi.html#vi-spyon)
+- [Vitest Docs: Mocking](https://vitest.dev/guide/mocking.html)
 
 ---
 
@@ -31,3 +30,9 @@
 ---
 
 В Vitest есть общепринятые правила, что файлы для тестов должны заканчиваться на ".test.js", либо на ".spec.js". Такие файлы будут распознаны Vitest как файлы тестов и могут быть им запущены.
+
+---
+
+Spying — monitor a function without changing it's behavior.
+
+Mocking — replace a function implementation for testing.
