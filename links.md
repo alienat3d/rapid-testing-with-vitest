@@ -33,6 +33,10 @@
 
 ---
 
-Spying — monitor a function without changing it's behavior.
+Чтобы запустить тестирование конкретным файлом можно задать команду в консоли проекта: `npm test -- %название_файла%`
 
-Mocking — replace a function implementation for testing.
+---
+
+"Spying" — слежение за функцией без изменения её поведения.
+
+"Mocking" — изменение реализации использования функции для теста.

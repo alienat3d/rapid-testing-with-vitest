@@ -6,15 +6,57 @@ import { greeting } from '../index.js';
 // 9.2 В переменную "spy" попадёт информация, возвращаемая "console".
 test('greeting', () => {
   const spy = vi.spyOn(console, 'log');
-	
-	// 9.3 После выполнения настройки мы вызовем нашу функцию "greeting".
-	greeting('World');
 
-	// 9.4 Опираясь на экземпляр spy, мы можем проверить аргумент, переданный в «console.log» с помощью метода "toBeCalledWith".
-	expect(spy).toBeCalledWith('Hello, World');
-	
-	// 9.5 Также, у нас есть возможность указать сколько раз функция должна быть вызвана, используя "toBeCalledTimes".
-	expect(spy).toBeCalledTimes(1);
+  // 9.3 После выполнения настройки мы вызовем нашу функцию "greeting".
+  // greeting('World');
+
+  // 10.0 Теперь рассмотрим как тестировать несколько вызовов функции. Например помимо вызова функции "greeting" с аргументом "World" у нас также есть вызов с аргументом "Anthony".
+  // greeting('Anthony');
+
+  // 9.5 Также, у нас есть возможность указать сколько раз функция должна быть вызвана, используя "toBeCalledTimes".
+  // expect(spy).toBeCalledTimes(1);
+
+  // 10.1 Теперь нам уже вместо одного нужно указать 2 раза.
+  // expect(spy).toBeCalledTimes(2);
+
+  // 9.4 Опираясь на экземпляр spy, мы можем проверить аргумент, переданный в «console.log» с помощью метода "toBeCalledWith".
+  // expect(spy).toBeCalledWith('Hello, World');
+
+  // 10.2 Мы также можем добавить ещё один аргумент для тестирования в метод "toBeCalledWith".
+  // expect(spy).toBeCalledWith('Hello, Anthony');
+
+  // 10.3 Иногда нам может потребоваться учитывать в тестах также порядок вызова функций (в предыдущих примерах порядок вызова не учитывался). Сделать это можно с помощью метода "mock.calls". Здесь у нас применяются двумерные массивы, в котором первый индекс означает порядковый номер, а второй — позицию аргумента. В нашем случае здесь мы вызываем функцию с одним аргументом, т.ч. укажем нули. Ну, а чтобы тест прошёл нам нужно указать, что вызов функции со строкой "Hello, World" должен идти первым (т.е. с индексом 0).
+  // expect(spy.mock.calls[0][0]).toBe('Hello, World');
+  // expect(spy.mock.calls[1][0]).toBe('Hello, Anthony');
+
+  // 10.4 Однако объединение нескольких вызовов не всегда может быть удачной идеей, т.к. всё же использование двумерных массивов не для всех хорошо читабельно. Но есть другой способ — тестировать каждый вызов по отдельности.
+  greeting('World');
+  expect(spy).toBeCalledTimes(1);
+  expect(spy).toBeCalledWith('Hello, World');
+
+  // 10.5 В таком случае нужно использовать "spy.mockReset()" между вызовами, чтобы обнулить состояние между тестами.
+  spy.mockReset();
+
+  greeting('Anthony');
+  expect(spy).toBeCalledTimes(1);
+  expect(spy).toBeCalledWith('Hello, Anthony');
+
+  // 10.6 А ещё, мы можем сделать снимок с помощью средств наблюдения, чтобы убедиться, что экземпляр не изменился. И если мы запишем "expect(spy).toMatchInlineSnapshot()" то все аргументы и все возвращаемые значения из главной тестируемой функции будут автоматически сохранены здесь.
+  expect(spy).toMatchInlineSnapshot(`
+    [MockFunction log] {
+      "calls": [
+        [
+          "Hello, Anthony",
+        ],
+      ],
+      "results": [
+        {
+          "type": "return",
+          "value": undefined,
+        },
+      ],
+    }
+  `);
 
   // expect(greeting('World')).toBe(undefined);
   // expect(greeting('Anthony')).toBe(undefined);
