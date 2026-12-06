@@ -9,3 +9,4 @@
 - 10. `[src\test\spying.test.js]`
 - 11. `[src\fs.ts, src\test\spying-fs.test.js, config.json]`
 - 12. `[test\time.test.ts]`
+- 13. `[test\timer.test.ts]`
