@@ -6,6 +6,9 @@
 - [Vitest Docs: Updating Snapshots](https://vitest.dev/guide/snapshot.html#updating-snapshots)
 - [Vitest Docs: vi.spyOn](https://vitest.dev/api/vi.html#vi-spyon)
 - [Vitest Docs: Mocking](https://vitest.dev/guide/mocking.html)
+- [JSONplaceholder Fake API service](https://jsonplaceholder.typicode.com/)
+- [Mock Service Worker](https://mswjs.io/)
+- [Set up Mock Service Worker](https://vitest.dev/guide/mocking/requests)
 
 ---
 

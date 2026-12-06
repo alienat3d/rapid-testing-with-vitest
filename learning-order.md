@@ -10,3 +10,4 @@
 - 11. `[src\fs.ts, src\test\spying-fs.test.js, config.json]`
 - 12. `[test\time.test.ts]`
 - 13. `[test\timer.test.ts]`
+- 14. `[test\network.test.ts, test\network2.test.ts, src\network.ts]`
