@@ -15,3 +15,4 @@
 - 17. `[src\components\Example_1.vue, src\components\useCycleList.ts, test\vue.test.ts]`
 - 18. `[src\components\useTitle.ts, test\useTitle.test.ts, vitest.config.js]`
 - 19. `[vitest.config.js, test\unit\unit.test.ts, test\dom\useTitle.test.ts]`
+- 20. `[src\components\Example_2.vue, test\unit\vue2.test.ts, vite.config.js]`

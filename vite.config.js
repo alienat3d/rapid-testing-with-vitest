@@ -1,8 +1,10 @@
 import { fileURLToPath, URL } from 'node:url';
 
 import { defineConfig } from 'vite';
+// ? 20.3.1 Также, нужно не забыть добавить этот пакет '@vitejs/plugin-vue' в настройки Vite. После этого Vitest сможет воспринимать и использовать файлы с расширением ".vue".
 import vue from '@vitejs/plugin-vue';
 import vueDevTools from 'vite-plugin-vue-devtools';
+
 
 // https://vite.dev/config/
 export default defineConfig({
