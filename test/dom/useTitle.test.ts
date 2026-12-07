@@ -1,9 +1,12 @@
 // 18.1 Затем мы можем протестировать логику, написав этот тестовый файл.
 
 import { expect, test } from 'vitest';
-import { useTitle } from '../src/components/useTitle';
+import { useTitle } from '../../src/components/useTitle';
 
 // 18.2 Мы присвоим заголовку какое-то стандартное тестовое значение и будем ожидать его в "expect().toBe()".
+
+// 19.1.2 Но в тех файлах, где потребуется DOM API мы можем добавить следующий комментарий, который изменит окружение для конкретно этого файла. Теперь этот файл будет запускаться в JS-окружении с возможностями DOM API, в то время как файл [test\unit\unit.test.ts] запустится в Node.js окружении.
+// @vitest-environment jsdom
 
 test('useTitle should work', () => {
   document.title = 'Foo';
